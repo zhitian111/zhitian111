@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-22",
+  "repositories": 16,
+  "bytes": {
+    "JavaScript": 35001182,
+    "Rust": 7617135,
+    "C": 5911582,
+    "Python": 2512752,
+    "HTML": 2209686,
+    "C++": 1810267,
+    "VHDL": 449587,
+    "Assembly": 304831,
+    "Shell": 196915,
+    "Java": 171481,
+    "Makefile": 131073,
+    "Lua": 99249,
+    "CSS": 97470,
+    "Linker Script": 59656,
+    "GDScript": 40998,
+    "MATLAB": 21583,
+    "Batchfile": 15617,
+    "CMake": 11796,
+    "TeX": 10074,
+    "TSQL": 8145,
+    "Wolfram Language": 4395,
+    "Pascal": 1732,
+    "Standard ML": 832,
+    "Stata": 617,
+    "PowerShell": 469,
+    "METAFONT": 101
+  }
+}

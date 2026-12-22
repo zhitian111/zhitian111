@@ -18,7 +18,7 @@ def window(key, title, body):
 </section>'''
 
 
-def panels(p, snap):
+def panels(p, snap, panel):
     base = 'https://github.com/' + quote(p['github_user'], safe='')
     title = p['title']
 
@@ -46,6 +46,7 @@ def panels(p, snap):
 
     for i, group in enumerate(p['collections']):
         if i == 1:
+            yield panel
             body = command('cat stack.toml')
             for key, value in p['stack']:
                 body += (f'<div class="pair"><span>{escape(key.lower())}</span>'
@@ -59,6 +60,8 @@ def panels(p, snap):
             yield nav([('/os_cookbook/blob/main/docs/'+quote(file), name) for name,file in p['lab_links']])
 
     body = command('cat interests.md')
+    for name, path, line in p['reviews']:
+        body += link('/GamesIvePlayed/blob/main/'+quote(path), f'<b>{escape(name)}</b>　{escape(line)}')
     for key, note in p['interests']:
         body += f'<h3># {escape(key)}</h3><p>{escape(note)}</p>'
     body += command('exit') + 'おやすみ、東京。'

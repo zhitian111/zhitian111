@@ -3,7 +3,7 @@ from base64 import b64encode
 from html import escape
 import json
 from pathlib import Path
-from sections import sections
+from sections import sections, language_panel
 from preview import panels
 from unicodedata import east_asian_width
 
@@ -29,28 +29,14 @@ def prompt(y, command=""):
 
 
 def terminal(data):
-    rows = [prompt(117, "whoami"),
-            label(data["name"], 197, 76, weight=800),
-            label(data["intro"], 245, 39),
-            prompt(326, "ls ~/projects")]
-    y = 326
-    for project in data["projects"]:
-        y += 48
-        rows.append(label(project, y))
-    y += 79
-    rows.append(prompt(y, "cat skills.toml"))
-    for key, values in data["skills"].items():
-        y += 49
-        line = key + " = " + json.dumps(values, ensure_ascii=False)
-        parts = label(line, y).split("&quot;")
-        for i in range(1, len(parts), 2):
-            parts[i] = '<tspan fill="#98f5c7">&quot;' + parts[i] + '&quot;</tspan>'
-        rows.append("".join(parts))
-    rows.append(prompt(y + 80))
-    height = y + 126
+    rows = [prompt(126, "whoami"),
+            label(data["name"], 219, 86, weight=800),
+            label(data["intro"], 282, 44),
+            prompt(357)]
+    height = 405
     return f"""
     <rect width="928" height="{height}" rx="26" fill="#070b23" fill-opacity=".81"
-          stroke="#b8a8ff" stroke-opacity=".8" stroke-width="3"/>
+          stroke="#b8a8ff" stroke-opacity=".45" stroke-width="2"/>
     <path d="M1 58H927" stroke="#aaa2e5" stroke-opacity=".6" stroke-width="2"/>
     <circle cx="41" cy="29" r="9" fill="#ff72bd"/>
     <circle cx="74" cy="29" r="9" fill="#71f5fc"/>
@@ -70,10 +56,9 @@ def lights():
 
 def render(data, photo, mobile):
     panel, height = terminal(data)
-    scale = min(1, 826 / height)
-    w, h = (992, 680 + height) if mobile else (1672, 941)
-    wallpaper = "translate(-680 0)" if mobile else "translate(0 0)"
-    position = "translate(32 643)" if mobile else f"translate(56 {(h-height*scale)/2}) scale({scale})"
+    w, h = (992, 970) if mobile else (1672, 560)
+    wallpaper = "translate(-680 -104)" if mobile else "translate(0 -180)"
+    position = "translate(32 533)" if mobile else f"translate(62 {(h-height)/2})"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
  viewBox="0 0 {w} {h}" font-family="JetBrains Mono, Menlo, Consolas, monospace">
 <title>{escape(data['name'])} · Tokyo Night</title>
@@ -88,13 +73,15 @@ def render(data, photo, mobile):
 <radialGradient id="neon"><stop stop-color="#ff79d0" stop-opacity=".68"/><stop offset="1" stop-color="#ff38a4" stop-opacity="0"/></radialGradient>
 <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#11132d" stop-opacity="0"/><stop offset="1" stop-color="#11132d"/></linearGradient>
 </defs>
+<clipPath id="outline"><rect width="100%" height="100%" rx="20"/></clipPath>
+<g clip-path="url(#outline)">
 <rect width="100%" height="100%" fill="#11132d"/>
 <g transform="{wallpaper}">
 <image width="1672" height="941" xlink:href="data:image/jpeg;base64,{photo}"/>
 {''.join(lights())}
 </g>
-{'<rect y="650" width="992" height="291" fill="url(#fade)"/>' if mobile else ''}
-<g transform="{position}">{panel}</g>
+{'<rect y="535" width="992" height="302" fill="url(#fade)"/>' if mobile else ''}
+<g transform="{position}">{panel}</g></g>
 </svg>
 """
 
@@ -106,16 +93,16 @@ if __name__ == "__main__":
         name = "mobile.svg" if mobile else "overview.svg"
         (ASSETS / name).write_text(render(data, photo, mobile), encoding="utf-8")
 
-    skills = [f"{key}: {', '.join(values)}" for key, values in data["skills"].items()]
-    alt = " · ".join([data["name"], data["intro"], *data["projects"], *skills])
+    alt = escape(data["name"] + " · " + data["intro"] + " · Tokyo Night")
     picture = f"""<picture>
   <source media="(max-width: 767px)" srcset="./assets/mobile.svg">
-  <img width="100%" src="./assets/overview.svg" alt="{escape(alt)}">
-</picture>
-"""
+  <img width="100%" src="./assets/overview.svg" alt="{alt}">
+</picture>"""
     snapshot = json.loads((ROOT / "github.json").read_text(encoding="utf-8"))
-    readme = picture + "\n" + "\n\n".join(sections(data, snapshot, ASSETS)) + "\n"
+    languages = json.loads((ROOT / "languages.json").read_text(encoding="utf-8"))
+    panel = language_panel(ASSETS, languages)
+    readme = f"<p>{picture}</p>\n\n" + "\n\n".join(sections(data, snapshot, languages, panel)) + "\n"
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     template = (ROOT / "preview.template.html").read_text(encoding="utf-8")
-    preview = picture + "\n".join(panels(data, snapshot))
+    preview = picture + "\n" + "\n".join(panels(data, snapshot, panel))
     (ROOT / "preview.html").write_text(template.replace("<!-- PROFILE -->", preview), encoding="utf-8")
