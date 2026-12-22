@@ -1,0 +1,155 @@
+{
+  "title": "zhitian@wateros: ~",
+  "name": "zhitian111",
+  "intro": "Systems programming",
+  "projects": [
+    "WaterOS",
+    "os_cookbook",
+    "CardNH"
+  ],
+  "skills": {
+    "lang": [
+      "Rust",
+      "C"
+    ],
+    "tools": [
+      "Neovim",
+      "QEMU"
+    ]
+  },
+  "bio": "我在写操作系统，也在折腾 Minecraft 的存储网络。一个要让用户程序跑起来，另一个要让服务器少扫几遍库存。",
+  "collections": [
+    {
+      "command": "ls ~/systems",
+      "label": "内核与实验",
+      "items": [
+        [
+          "WaterOS",
+          "WaterOS",
+          "和 OuterSystems 队友一起用 Rust 写内核，同一套组件跑在 RISC-V64 和 LoongArch64 上。"
+        ],
+        [
+          "os_cookbook",
+          "OS Cookbook",
+          "用 Rust 或 C 完成 11 个实验。从串口输出第一个字符，到在自己的 shell 里用 cat 读回文件。"
+        ],
+        [
+          "wateros_user_mode_program",
+          "WaterOS 用户态",
+          "看早期用户程序如何分配链接地址，以及测试程序与内核版本怎样配对。"
+        ],
+        [
+          "handout-for-wateros",
+          "WaterOS 讲义",
+          "配合内核源码阅读的讲义仓库。"
+        ]
+      ]
+    },
+    {
+      "command": "ls ~/lab",
+      "label": "开发工具与实验项目",
+      "items": [
+        [
+          "nvim-configs-of-zhitian111",
+          "Neovim",
+          "用 Lua 写配置，交给 packer 管理插件。保存插件列表时自动安装和更新。"
+        ],
+        [
+          "Armischestra",
+          "Armischestra",
+          "让机械臂演《修雷德的最后一串团子》。从视觉定位、吸盘搬运到谢幕归位，控制台支持离线回放。"
+        ],
+        [
+          "Not-a-Diagnosis",
+          "Not-a-Diagnosis",
+          "用 3D CNN 和 ResNet 做肺结节 CT 图像分类实验。"
+        ]
+      ]
+    },
+    {
+      "command": "cd ~/games && ls",
+      "label": "Minecraft 与游戏",
+      "items": [
+        [
+          "CardNH",
+          "CardNH",
+          "把 Minecraft 模组装进卡包。在浏览器里撕包、点亮图鉴，再把稀有卡存成图片。"
+        ],
+        [
+          "me-reshuffle",
+          "ME Reshuffle",
+          "给 GT New Horizons 做的存储整理器。先预览占盘变化，再分批搬运物品和流体。"
+        ],
+        [
+          "gtnh-ae2-patch",
+          "GTNH AE2 Patch",
+          "追踪自动补货时的大型库存扫描，减少服务器每个游戏刻里的重复查询。"
+        ],
+        [
+          "GamesIvePlayed",
+          "游戏手记",
+          "玩过的游戏和写下来的主观感受。"
+        ]
+      ]
+    }
+  ],
+  "stack": [
+    [
+      "Kernel",
+      "Rust 2024 · C · Linux ABI"
+    ],
+    [
+      "Hardware",
+      "RISC-V64 · LoongArch64 · SMP"
+    ],
+    [
+      "Tools",
+      "QEMU · Shell · Git · Make"
+    ],
+    [
+      "Editor",
+      "Neovim · Lua · packer"
+    ],
+    [
+      "Mods",
+      "Forge · GTNH · AE2"
+    ],
+    [
+      "Lab",
+      "Python · Node.js · 3D CNN"
+    ]
+  ],
+  "interests": [
+    [
+      "游戏里的工程问题",
+      "一件物品明明不在仓库里，为什么查一次还要花这么久？AE2 补丁里就有一条专门处理查询未命中的路径。"
+    ],
+    [
+      "收藏与图鉴",
+      "在 CardNH 里撕开一包卡，看空白的图鉴一格格亮起来。"
+    ],
+    [
+      "游戏与舞台",
+      "《艾露猫大战黑龙》里，机械臂负责搬运道具，摄像头负责确认棋子的位置。"
+    ],
+    [
+      "二次元与桌面美化",
+      "东京塔、银发少女、霓虹灯，再留半块屏幕给半透明终端。"
+    ]
+  ],
+  "github_user": "zhitian111",
+  "lab_links": [
+    [
+      "实验指导书",
+      "lab-manual.pdf"
+    ],
+    [
+      "实验任务书",
+      "lab-requirements.pdf"
+    ],
+    [
+      "内核功能规范",
+      "spec.pdf"
+    ]
+  ]
+}

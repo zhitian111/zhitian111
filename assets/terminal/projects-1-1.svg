@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 107"
+ font-family="JetBrains Mono, Menlo, Consolas, monospace">
+<title>Neovim · 用 Lua 写配置，交给 packer 管理插件。保存插件列表时自动安装和更新。</title>
+<defs>
+<linearGradient id="night" x2="1" y2="0"><stop stop-color="#0b1026"/><stop offset="1" stop-color="#1b1839"/></linearGradient>
+<clipPath id="frame"><rect x="1" y="-146" width="1098" height="394" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#frame)"><rect width="100%" height="100%" fill="url(#night)"/><path d="M40 28V30H66" stroke="#b7a0ff" fill="none" stroke-width="3"/><text x="78" y="41" fill="#91f4c7" font-size="28" font-weight="700" text-anchor="start">nvim-configs-of-zhitian111/</text><text x="76" y="78" fill="#edf1ff" font-size="23" font-weight="400" text-anchor="start">用 Lua 写配置，交给 packer 管理插件。保存插件列表时自动安装和更新。</text><path d="M40 30V107" stroke="#555175" stroke-width="2"/><text x="1066" y="41" fill="#b7a0ff" font-size="29" font-weight="400" text-anchor="end">↗</text></g>
+<g stroke="#7774ad" stroke-width="2" fill="none"><rect x="1" y="-146" width="1098" height="394" rx="20"/></g>
+</svg>
