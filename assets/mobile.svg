@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
- viewBox="0 0 992 970" font-family="JetBrains Mono, Menlo, Consolas, monospace">
+ viewBox="0 0 992 1140" font-family="JetBrains Mono, Menlo, Consolas, monospace">
 <title>zhitian111 · Tokyo Night</title>
 <style>
 @keyframes blink {50% {opacity:0}}
@@ -21,12 +21,12 @@
 </g>
 <rect y="535" width="992" height="302" fill="url(#fade)"/>
 <g transform="translate(32 533)">
-    <rect width="928" height="405" rx="26" fill="#070b23" fill-opacity=".81"
+    <rect width="928" height="575" rx="26" fill="#070b23" fill-opacity=".81"
           stroke="#b8a8ff" stroke-opacity=".45" stroke-width="2"/>
     <path d="M1 58H927" stroke="#aaa2e5" stroke-opacity=".6" stroke-width="2"/>
     <circle cx="41" cy="29" r="9" fill="#ff72bd"/>
     <circle cx="74" cy="29" r="9" fill="#71f5fc"/>
     <circle cx="107" cy="29" r="9" fill="#afa3f9"/>
     <g text-anchor="middle"><text x="464" y="39" font-size="30" font-weight="600" fill="#89efff">zhitian@wateros: ~</text></g>
-    <path transform="translate(54 97)" fill="#ff72bd" d="M0 0h13l12 15-12 15H0l12-15Z"/><text x="102" y="126" font-size="43" font-weight="700" fill="#74f4ff">whoami</text><text x="54" y="219" font-size="86" font-weight="800" fill="#f2f3ff">zhitian111</text><text x="54" y="282" font-size="44" font-weight="500" fill="#f2f3ff">Systems programming</text><path transform="translate(54 328)" fill="#ff72bd" d="M0 0h13l12 15-12 15H0l12-15Z"/><rect class="cursor" x="103" y="323" width="22" height="39" fill="#73faff"/></g></g>
+    <path transform="translate(54 87)" fill="#ff72bd" d="M0 0h13l12 15-12 15H0l12-15Z"/><text x="102" y="116" font-size="43" font-weight="700" fill="#74f4ff">whoami</text><text x="54" y="192" font-size="76" font-weight="800" fill="#f2f3ff">zhitian111</text><path transform="translate(54 229)" fill="#ff72bd" d="M0 0h13l12 15-12 15H0l12-15Z"/><text x="102" y="258" font-size="43" font-weight="700" fill="#74f4ff">fastfetch</text><path fill="#76dfff" d="M143 291C125 330 77 368 77 409a66 66 0 0 0 132 0c0-41-48-79-66-118Z"/><path fill="#526bdc" d="M77 409Q104 374 143 409T209 409a66 66 0 0 1-132 0Z"/><path d="M103 385l22-32" stroke="white" stroke-width="11" stroke-linecap="round"/><text x="262" y="326" font-size="37" font-weight="700" fill="#c7abff">Kernel</text><text x="446" y="326" font-size="37" font-weight="500" fill="#f2f3ff">WaterOS</text><text x="262" y="378" font-size="37" font-weight="700" fill="#c7abff">Arch</text><text x="446" y="378" font-size="32" font-weight="500" fill="#f2f3ff">RISC-V64 / LoongArch64</text><text x="262" y="430" font-size="37" font-weight="700" fill="#c7abff">Editor</text><text x="446" y="430" font-size="37" font-weight="500" fill="#f2f3ff">Neovim</text><text x="262" y="482" font-size="37" font-weight="700" fill="#c7abff">Theme</text><text x="446" y="482" font-size="37" font-weight="500" fill="#f2f3ff">Tokyo Night</text><rect x="262" y="509" width="48" height="21" rx="4" fill="#ff77b8"/><rect x="316" y="509" width="48" height="21" rx="4" fill="#ffc48a"/><rect x="370" y="509" width="48" height="21" rx="4" fill="#93efc7"/><rect x="424" y="509" width="48" height="21" rx="4" fill="#73edff"/><rect x="478" y="509" width="48" height="21" rx="4" fill="#89afff"/><rect x="532" y="509" width="48" height="21" rx="4" fill="#c7abff"/><path transform="translate(54 508)" fill="#ff72bd" d="M0 0h13l12 15-12 15H0l12-15Z"/><rect class="cursor" x="103" y="503" width="22" height="39" fill="#73faff"/></g></g>
 </svg>

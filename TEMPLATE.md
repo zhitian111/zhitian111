@@ -6,7 +6,7 @@
 
 编辑 `profile.json`，在项目目录执行 `python3 build.py`。只需要 Python 3 标准库。
 
-- `title` 是窗口标题，`name` 和 `intro` 是 `whoami` 的输出。
+- `title` 是窗口标题，`name` 是 `whoami` 的输出。`fetch` 的四个字段用于首图的 fastfetch 展示。
 - `projects` 填写首页精选仓库的名称，需和 `collections` 中的仓库名对应。其他仓库自动归入折叠区。
 - `bio` 是自我介绍，`github_user` 决定所有仓库链接的账号。
 - `collections` 按组存放仓库名、显示名和简介。`lab_links` 指向 os_cookbook 资料。
@@ -20,9 +20,11 @@
 
 ## 语言图标
 
+GitHub Actions 每天北京时间 08:17 定时检查，数据改变或进入新月份才更新快照并提交。也可以在 Actions 页手动运行 Refresh profile languages。
+
 在已登录 GitHub CLI 的环境运行 `python3 refresh_languages.py` 获取公开仓库的 GitHub Languages 数据，然后运行 `python3 build.py` 生成主页。日常构建使用 languages.json 的离线快照。采样排除了 Fork、私有仓库和同名主页仓库。字节数包含仓库里的其他贡献者和示例代码，不等于个人熟练度。
 
-`ls ~/languages` 只显示快照和 assets/nerd-icons.json 共有的条目。其余类型见展开的技术栈清单。图标来自 [Nerd Fonts 3.4.0](https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0) 的 Symbols Nerd Font，使用 Devicon 字形轮廓。许可见 licenses 目录。
+`ls ~/languages` 只显示快照和 assets/nerd-icons.json 共有的条目，按出现仓库数降序排列，同数按字节数排序，最多展示 12 种。其余类型见展开的技术栈清单。图标来自 [Nerd Fonts 3.4.0](https://github.com/ryanoasis/nerd-fonts/tree/v3.4.0) 的 Symbols Nerd Font，使用 Devicon 字形轮廓。许可见 licenses 目录。
 
 ## 生成文件
 

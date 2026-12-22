@@ -1,6 +1,6 @@
 <p><picture>
   <source media="(max-width: 767px)" srcset="./assets/mobile.svg">
-  <img width="100%" src="./assets/overview.svg" alt="zhitian111 · Systems programming · Tokyo Night">
+  <img width="100%" src="./assets/overview.svg" alt="zhitian111 · Systems programming · fastfetch · WaterOS · RISC-V64 / LoongArch64 · Neovim · Tokyo Night">
 </picture></p>
 
 <p>我平时写写操作系统，打打游戏，偶尔也会写点儿<a href="https://github.com/zhitian111/GamesIvePlayed">游戏评测</a>。至于打游戏的时候还用不用写代码，这个得看我玩的是不是<a href="https://github.com/zhitian111/gtnh-ae2-patch">GTNH</a>。</p>
@@ -15,7 +15,7 @@
 
 <p><picture>
   <source media="(max-width: 767px)" srcset="./assets/languages-sm.svg">
-  <img width="100%" src="./assets/languages.svg" alt="ls ~/languages · Rust, C, C++, Python, Java, Lua, Shell, JavaScript, HTML, CSS, GDScript, CMake">
+  <img width="100%" src="./assets/languages.svg" alt="ls ~/languages · Python, Shell, JavaScript, HTML, CSS, Rust, C, Java, CMake, C++, Lua, GDScript">
 </picture></p>
 
 <details>

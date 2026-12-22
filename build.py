@@ -29,11 +29,20 @@ def prompt(y, command=""):
 
 
 def terminal(data):
-    rows = [prompt(126, "whoami"),
-            label(data["name"], 219, 86, weight=800),
-            label(data["intro"], 282, 44),
-            prompt(357)]
-    height = 405
+    rows = [prompt(116, "whoami"),
+            label(data["name"], 192, 76, weight=800),
+            prompt(258, "fastfetch"),
+            '<path fill="#76dfff" d="M143 291C125 330 77 368 77 409a66 66 0 0 0 132 0c0-41-48-79-66-118Z"/>',
+            '<path fill="#526bdc" d="M77 409Q104 374 143 409T209 409a66 66 0 0 1-132 0Z"/>',
+            '<path d="M103 385l22-32" stroke="white" stroke-width="11" stroke-linecap="round"/>']
+    for i, (key, value) in enumerate(data["fetch"].items()):
+        y = 326 + 52*i
+        rows.append(label(key, y, 37, "#c7abff", 262, 170, 700))
+        rows.append(label(value, y, 37, x=446, limit=454))
+    for i, color in enumerate(("#ff77b8", "#ffc48a", "#93efc7", "#73edff", "#89afff", "#c7abff")):
+        rows.append(f'<rect x="{262+i*54}" y="509" width="48" height="21" rx="4" fill="{color}"/>')
+    rows.append(prompt(537))
+    height = 575
     return f"""
     <rect width="928" height="{height}" rx="26" fill="#070b23" fill-opacity=".81"
           stroke="#b8a8ff" stroke-opacity=".45" stroke-width="2"/>
@@ -56,8 +65,8 @@ def lights():
 
 def render(data, photo, mobile):
     panel, height = terminal(data)
-    w, h = (992, 970) if mobile else (1672, 560)
-    wallpaper = "translate(-680 -104)" if mobile else "translate(0 -180)"
+    w, h = (992, 1140) if mobile else (1672, 680)
+    wallpaper = "translate(-680 -104)" if mobile else "translate(0 -119)"
     position = "translate(32 533)" if mobile else f"translate(62 {(h-height)/2})"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
  viewBox="0 0 {w} {h}" font-family="JetBrains Mono, Menlo, Consolas, monospace">
@@ -93,7 +102,7 @@ if __name__ == "__main__":
         name = "mobile.svg" if mobile else "overview.svg"
         (ASSETS / name).write_text(render(data, photo, mobile), encoding="utf-8")
 
-    alt = escape(data["name"] + " · " + data["intro"] + " · Tokyo Night")
+    alt = escape(data["name"] + " · " + data["intro"] + " · fastfetch · " + " · ".join(data["fetch"].values()))
     picture = f"""<picture>
   <source media="(max-width: 767px)" srcset="./assets/mobile.svg">
   <img width="100%" src="./assets/overview.svg" alt="{alt}">

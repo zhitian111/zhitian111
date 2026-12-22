@@ -172,5 +172,11 @@
   "bio_links": {
     "游戏评测": "GamesIvePlayed",
     "GTNH": "gtnh-ae2-patch"
+  },
+  "fetch": {
+    "Kernel": "WaterOS",
+    "Arch": "RISC-V64 / LoongArch64",
+    "Editor": "Neovim",
+    "Theme": "Tokyo Night"
   }
 }

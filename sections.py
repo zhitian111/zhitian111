@@ -72,6 +72,8 @@ def language_panel(assets, stats):
     import json
     icons = json.loads((assets / 'nerd-icons.json').read_text(encoding='utf-8'))
     names = [name for name in icons if stats['bytes'].get(name)]
+    names.sort(key=lambda n: (-stats['counts'][n], -stats['bytes'][n], n))
+    names = names[:12]
     if not names:
         return ''
     alt = 'ls ~/languages · ' + ', '.join(names)
