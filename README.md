@@ -42,7 +42,7 @@
 <p><code>Editor</code>　Neovim · Lua · packer</p>
 <p><code>Mods</code>　Forge · GTNH · AE2</p>
 <p><code>Lab</code>　Python · Node.js · 3D CNN</p>
-<p><sub>2026-12-23 · GitHub 在 16 个公开仓库中识别到的语言和文件类型，已排除 Fork 和主页仓库。</sub></p>
+<p><sub>2026-12-25 · GitHub 在 16 个公开仓库中识别到的语言和文件类型，已排除 Fork 和主页仓库。</sub></p>
 <p><code>JavaScript</code> <code>Rust</code> <code>C</code> <code>Python</code> <code>HTML</code> <code>C++</code> <code>VHDL</code> <code>Assembly</code> <code>Shell</code> <code>Java</code> <code>Makefile</code> <code>Lua</code> <code>CSS</code> <code>Linker Script</code> <code>GDScript</code> <code>MATLAB</code> <code>Batchfile</code> <code>CMake</code> <code>TeX</code> <code>TSQL</code> <code>Wolfram Language</code> <code>Pascal</code> <code>Standard ML</code> <code>Stata</code> <code>PowerShell</code> <code>METAFONT</code></p>
 
 </details>
