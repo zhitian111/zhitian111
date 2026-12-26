@@ -2,7 +2,7 @@
 from html import escape
 from urllib.parse import quote
 
-from sections import skyline
+from sections import inline, skyline
 
 
 def command(value):
@@ -54,7 +54,10 @@ def panels(p, snap, panel):
             yield window('stack', title+'/.config', body)
         body = command(group['command'])
         for repo, name, note in group['items']:
-            body += link('/'+quote(repo), f'<b title="{escape(name)}">{escape(repo)}/</b><br>{escape(note)}')
+            body += link('/'+quote(repo), f'<b title="{escape(name)}">{escape(repo)}/</b><br>{inline(note)}')
+            if repo in p['references']:
+                label, path = p['references'][repo]
+                body += link('/'+quote(repo+'/blob/main/'+path), f'<small>{escape(label)} · {escape(path)}</small>')
         yield window(f'projects-{i}', group['label'], body)
         if not i:
             yield nav([('/os_cookbook/blob/main/docs/'+quote(file), name) for name,file in p['lab_links']])

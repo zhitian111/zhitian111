@@ -1,4 +1,5 @@
 """Generate standalone images for the GitHub profile README."""
+from collections import defaultdict
 from base64 import b64encode
 from html import escape
 import json
@@ -28,34 +29,67 @@ def prompt(y, command=""):
     return arrow + f'<rect class="cursor" x="103" y="{y-34}" width="22" height="39" fill="#73faff"/>'
 
 
+def water_mark():
+    """Render a small pixel-art drop without a font or external image."""
+    sprite = [
+        ".......a.......",
+        "......aaa......",
+        "......aab......",
+        ".....aaaab.....",
+        "....aaaaabb....",
+        "...aawaaaabb...",
+        "..aawwaaaabbb..",
+        "..awwaaaaabbb..",
+        ".aawaaaaaabbbc.",
+        ".awwaaaaabbbbc.",
+        ".awaaaaabbbbbc.",
+        ".aaaaabbbbbccc.",
+        ".bbbbbbbbcccdc.",
+        "..ccbbbcccddd..",
+        "..dccccccdddd..",
+        "...ddddddddd...",
+        ".....ddddd.....",
+    ]
+    colors = dict(w="#edfbff", a="#7dfaff", b="#4ec8ff", c="#6393fd", d="#9574ed")
+    paths = defaultdict(list)
+    for y, row in enumerate(sprite):
+        for x, pixel in enumerate(row):
+            if pixel != ".":
+                paths[pixel].append(f"M{x} {y}h1v1h-1Z")
+    return '<g transform="translate(47 282) scale(11)" shape-rendering="crispEdges">' + "".join(
+        f'<path fill="{colors[c]}" d="{"".join(segments)}"/>' for c, segments in paths.items()
+    ) + '</g>'
+
+
 def terminal(data):
     rows = [prompt(116, "whoami"),
-            label(data["name"], 192, 76, weight=800),
-            prompt(258, "fastfetch"),
-            '<path fill="#76dfff" d="M143 291C125 330 77 368 77 409a66 66 0 0 0 132 0c0-41-48-79-66-118Z"/>',
-            '<path fill="#526bdc" d="M77 409Q104 374 143 409T209 409a66 66 0 0 1-132 0Z"/>',
-            '<path d="M103 385l22-32" stroke="white" stroke-width="11" stroke-linecap="round"/>']
+            label(data["name"], 194, 76, weight=800),
+            prompt(255, "fastfetch"), water_mark()]
     for i, (key, value) in enumerate(data["fetch"].items()):
-        y = 326 + 52*i
-        rows.append(label(key, y, 37, "#c7abff", 262, 170, 700))
-        rows.append(label(value, y, 37, x=446, limit=454))
+        y = 313 + 51*i
+        rows.append(label(key, y, 36, "#c7abff", 239, 155, 700))
+        rows.append(label(value, y, 37, x=417, limit=488))
     for i, color in enumerate(("#ff77b8", "#ffc48a", "#93efc7", "#73edff", "#89afff", "#c7abff")):
-        rows.append(f'<rect x="{262+i*54}" y="509" width="48" height="21" rx="4" fill="{color}"/>')
-    rows.append(prompt(537))
-    height = 575
+        rows.append(f'<rect x="{239+i*49}" y="490" width="46" height="18" fill="{color}"/>')
+    rows.append(prompt(530))
+    height = 566
     return f"""
-    <rect width="928" height="{height}" rx="26" fill="#070b23" fill-opacity=".81"
+    <rect width="928" height="{height}" rx="19" fill="#060920" fill-opacity=".85"
           stroke="#b8a8ff" stroke-opacity=".45" stroke-width="2"/>
     <path d="M1 58H927" stroke="#aaa2e5" stroke-opacity=".6" stroke-width="2"/>
     <circle cx="41" cy="29" r="9" fill="#ff72bd"/>
     <circle cx="74" cy="29" r="9" fill="#71f5fc"/>
     <circle cx="107" cy="29" r="9" fill="#afa3f9"/>
-    <g text-anchor="middle">{label(data['title'], 39, 30, '#89efff', 464, 650, 600)}</g>
+    <g text-anchor="middle">{label(data['title'], 39, 30, '#89efff', 437, 550, 600)}</g>
+    <g transform="translate(760 17)" stroke="#97e6c9" stroke-width="3" fill="none">
+      <path d="M5 6V24M5 18Q29 18 29 6"/><circle cx="5" cy="4" r="4"/><circle cx="29" cy="4" r="4"/><circle cx="5" cy="25" r="4"/>
+    </g>
+    {label('main', 40, 28, '#97e6c9', 807)}
     {''.join(rows)}""", height
 
 
 def lights():
-    points = [(1070,38), (1216,112), (1041,120), (1540,61), (1005,37),
+    points = [(1070,165), (1216,205), (1041,240), (1540,170), (1005,145),
               (1104,367), (1252,451), (1639,434), (1045,515), (1080,568)]
     for i, (x, y) in enumerate(points):
         yield f'<circle class="pulse" style="animation-delay:-{i*.73}s" cx="{x}" cy="{y}" r="4" fill="white"/>'
