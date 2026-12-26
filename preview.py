@@ -32,7 +32,8 @@ def panels(p, snap, panel):
                ('?tab=followers','Followers'), ('?tab=following','Following')])
     count = sum(len(group['items']) for group in p['collections'])
     stats = [(snap['public_repos'], '公开仓库'), (count, '收录项目'), (len(snap['commits']), '精选提交')]
-    body = command('cat about.txt') + f'<p>{escape(p["bio"])}</p>' + command('gh repo list')
+    bio = ''.join(f'<p>{escape(line)}</p>' for line in p['bio'].split('\n\n'))
+    body = command('cat about.txt') + bio + command('gh repo list')
     body += '<div class="stats">' + ''.join(f'<span><b>{n:02}</b> {s}</span>' for n,s in stats) + '</div>'
     body += f'<small># {escape(snap["date"])} · 公开仓库含 Fork</small>'
     yield window('github', title+'/github', body)

@@ -52,21 +52,22 @@ def sections(profile, snapshot, languages, panel):
     bio = escape(profile["bio"])
     for label, repo in profile["bio_links"].items():
         bio = bio.replace(escape(label), link(repo, label), 1)
-    yield f'<p>{bio}</p>'
-    yield '<p><strong><code>❯ ls ~/projects</code></strong></p>'
+    for paragraph in bio.split("\n\n"):
+        yield f'<p>{paragraph}</p>'
+    yield '<p><strong><code>❯ ls ~/projects</code></strong>　我做过的几个项目</p>'
     for repo in profile['projects']:
         name, note = projects[repo]
         yield '<p>' + project(repo, name, note) + '</p>'
 
     if panel:
-        yield f'<p>{panel}</p>'
+        yield f'<p>{panel}<br><sub>每种语言旁边的数字，是我用到这门语言的公开仓库数。</sub></p>'
     other = []
     for group in profile['collections']:
         extra = [project(*item) for item in group['items'] if item[0] not in profile['projects']]
         if extra:
-            other.append(f'<strong><code>❯ {escape(group["command"])}</code></strong>')
+            other.append(f'<strong><code>❯ {escape(group["command"])}</code>　{escape(group["label"])}</strong>')
             other.extend(extra)
-    other.append('<strong><code>❯ ls ~/os_cookbook/docs</code></strong>')
+    other.append('<strong><code>❯ ls ~/os_cookbook/docs</code>　山东大学操作系统实验</strong>')
     guides = [link('os_cookbook/blob/main/docs/'+file, name) for name,file in profile['lab_links']]
     yield fold('tree ~', f'其他 {len(projects)-len(profile["projects"])} 个项目和课程资料',
                other + [' · '.join(guides)])
@@ -78,11 +79,11 @@ def sections(profile, snapshot, languages, panel):
     commits = [f'<code>{escape(date)}</code>　' + link(f'{repo}/commit/{sha}', sha[:7])
                + f'　<strong>{escape(repo)}</strong>　' + escape(note)
                for repo,date,sha,note in snapshot['commits']]
-    yield fold('git log --oneline', '几次有意思的改动', commits)
+    yield fold('git log --oneline', '项目的几次更新', commits)
     reviews = [link('GamesIvePlayed/blob/main/'+path, name) + '　' + escape(line)
                for name, path, line in profile['reviews']]
     interests = [f'<strong>{escape(k)}</strong>　{escape(v)}' for k,v in profile['interests']]
-    yield fold('cat interests.md', '游戏评测和一些闲话',
+    yield fold('cat interests.md', '我玩过的一些游戏',
                reviews + interests + [link('GamesIvePlayed', '其他游戏评测 ↗')])
 
 
