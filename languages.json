@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "repositories": 16,
   "counts": {
     "Python": 10,
@@ -13,10 +13,10 @@
     "C": 3,
     "Rust": 3,
     "Linker Script": 3,
+    "METAFONT": 2,
     "Assembly": 2,
     "CMake": 2,
     "GDScript": 1,
-    "METAFONT": 1,
     "PowerShell": 1,
     "Lua": 1,
     "TeX": 1,
@@ -31,16 +31,16 @@
   },
   "bytes": {
     "JavaScript": 35014227,
-    "Rust": 7617135,
-    "C": 5911582,
-    "Python": 2557721,
+    "Rust": 7238279,
+    "C": 5972511,
+    "Python": 2638074,
     "HTML": 2211071,
     "C++": 1810267,
     "VHDL": 449587,
     "Assembly": 304831,
-    "Shell": 196915,
     "Java": 171481,
-    "Makefile": 131073,
+    "Shell": 163683,
+    "Makefile": 133768,
     "CSS": 99255,
     "Lua": 99249,
     "Linker Script": 59656,
@@ -55,6 +55,6 @@
     "Standard ML": 832,
     "Stata": 617,
     "PowerShell": 469,
-    "METAFONT": 101
+    "METAFONT": 153
   }
 }
