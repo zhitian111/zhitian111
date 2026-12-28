@@ -19,7 +19,7 @@
 
 <p><picture>
   <source media="(max-width: 767px)" srcset="./assets/languages-sm.svg">
-  <img width="100%" src="./assets/languages.svg" alt="语言分布（共 16 个仓库） · Python ×10, Shell ×6, JavaScript ×5, HTML ×4, CSS ×4, Rust ×3, C ×3, Java ×3, CMake ×2, C++ ×1, Lua ×1, GDScript ×1">
+  <img width="100%" src="./assets/languages.svg" alt="语言分布（共 15 个仓库） · Python ×10, JavaScript ×5, Shell ×5, HTML ×4, CSS ×4, C ×3, Java ×3, Rust ×2, CMake ×2, C++ ×1, Lua ×1, GDScript ×1">
 </picture><br><sub>每种语言旁边的数字，是我用到这门语言的公开仓库数。</sub></p>
 
 <details>
@@ -51,8 +51,8 @@
 <p><code>编辑器</code>　Neovim，配置用 Lua 写，插件用 packer 管理。</p>
 <p><code>游戏</code>　用 Godot 和 GDScript 做小游戏，用 Java 给《我的世界》写模组。</p>
 <p><code>机器学习</code>　用 Python 做过三维图像分类和图文检索实验。</p>
-<p><sub>2026-12-27 · GitHub 语言统计，数字为包含该语言的公开仓库数。排除了 Fork 和主页仓库。</sub></p>
-<p><code>Python ×10</code> <code>Shell ×6</code> <code>JavaScript ×5</code> <code>HTML ×4</code> <code>CSS ×4</code> <code>Makefile ×4</code> <code>Batchfile ×3</code> <code>Java ×3</code> <code>C ×3</code> <code>Rust ×3</code> <code>Linker Script ×3</code> <code>METAFONT ×2</code> <code>Assembly ×2</code> <code>CMake ×2</code> <code>GDScript ×1</code> <code>PowerShell ×1</code> <code>Lua ×1</code> <code>TeX ×1</code> <code>C++ ×1</code> <code>VHDL ×1</code> <code>MATLAB ×1</code> <code>TSQL ×1</code> <code>Wolfram Language ×1</code> <code>Pascal ×1</code> <code>Standard ML ×1</code> <code>Stata ×1</code></p>
+<p><sub>2026-12-28 · GitHub 语言统计，数字为包含该语言的公开仓库数。排除了 Fork 和主页仓库。</sub></p>
+<p><code>Python ×10</code> <code>JavaScript ×5</code> <code>Shell ×5</code> <code>HTML ×4</code> <code>CSS ×4</code> <code>Batchfile ×3</code> <code>Java ×3</code> <code>C ×3</code> <code>Makefile ×3</code> <code>METAFONT ×2</code> <code>Rust ×2</code> <code>Assembly ×2</code> <code>Linker Script ×2</code> <code>CMake ×2</code> <code>GDScript ×1</code> <code>PowerShell ×1</code> <code>Lua ×1</code> <code>TeX ×1</code> <code>C++ ×1</code> <code>VHDL ×1</code> <code>MATLAB ×1</code> <code>TSQL ×1</code> <code>Wolfram Language ×1</code> <code>Pascal ×1</code> <code>Standard ML ×1</code> <code>Stata ×1</code></p>
 
 </details>
 
