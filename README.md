@@ -51,7 +51,7 @@
 <p><code>编辑器</code>　Neovim，配置用 Lua 写，插件用 packer 管理。</p>
 <p><code>游戏</code>　用 Godot 和 GDScript 做小游戏，用 Java 给《我的世界》写模组。</p>
 <p><code>机器学习</code>　用 Python 做过三维图像分类和图文检索实验。</p>
-<p><sub>2026-12-31 · GitHub 语言统计，数字为包含该语言的公开仓库数。排除了 Fork 和主页仓库。</sub></p>
+<p><sub>2027-01-01 · GitHub 语言统计，数字为包含该语言的公开仓库数。排除了 Fork 和主页仓库。</sub></p>
 <p><code>Python ×12</code> <code>Shell ×10</code> <code>Java ×7</code> <code>JavaScript ×6</code> <code>HTML ×5</code> <code>CSS ×5</code> <code>Batchfile ×3</code> <code>Rust ×3</code> <code>C ×3</code> <code>Makefile ×3</code> <code>METAFONT ×2</code> <code>Assembly ×2</code> <code>Linker Script ×2</code> <code>CMake ×2</code> <code>Vue ×1</code> <code>TypeScript ×1</code> <code>GDScript ×1</code> <code>PowerShell ×1</code> <code>Lua ×1</code> <code>TeX ×1</code> <code>C++ ×1</code> <code>VHDL ×1</code> <code>MATLAB ×1</code> <code>TSQL ×1</code> <code>Wolfram Language ×1</code> <code>Pascal ×1</code> <code>Standard ML ×1</code> <code>Stata ×1</code></p>
 
 </details>
